@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Data and checkpoints
+pretrained_checkpoints/
+trained_models/
+data/
+*.pt
+*.bin
+
+# Logs
+*.log
+log.txt
+
+# Evaluation dependencies (cloned repos)
+eval/e2e/
+eval/GenerationEval/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+hypothesis_*
+reference_*

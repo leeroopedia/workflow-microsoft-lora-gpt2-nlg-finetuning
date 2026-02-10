@@ -1,0 +1,38 @@
+# Default configuration for GPT-2 Medium fine-tuning with LoRA on E2E dataset.
+# Based on the hyperparameters from the LoRA paper (Hu et al., 2021).
+
+# Model
+model_card: gpt2.md          # gpt2.sm (117M), gpt2.md (345M), gpt2.lg (774M)
+
+# LoRA
+lora_dim: 4                   # LoRA rank (r)
+lora_alpha: 32                # LoRA scaling factor (alpha)
+lora_dropout: 0.1             # Dropout on LoRA input
+
+# Training
+train_batch_size: 8
+valid_batch_size: 4
+grad_acc: 1                   # Gradient accumulation steps
+seq_len: 512                  # Maximum sequence length
+lr: 0.0002                    # Learning rate
+weight_decay: 0.01
+adam_beta2: 0.999
+scheduler: linear
+warmup_step: 500
+max_epoch: 5
+save_interval: 1000
+label_smooth: 0.1             # Label smoothing coefficient
+clip: 0.0                     # Gradient clipping (0 = disabled)
+obj: clm                      # Objective: clm (causal LM) or jlm (joint LM)
+
+# Generation (beam search)
+beam: 10
+length_penalty: 0.8
+no_repeat_ngram_size: 4
+repetition_penalty: 1.0
+eval_len: 64                  # Max generation length
+eos_token_id: 628             # EOS token ID for generation
+
+# Evaluation
+ref_type: e2e                 # Dataset type: e2e, webnlg, or dart
+ref_num: 4                    # Number of references
